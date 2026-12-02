@@ -4,17 +4,8 @@
    Shopping Website Functionality
 ============================================ */
 
-/* WHATSAPP NUMBERS */
-const WHATSAPP_NUMBERS = [
-    {
-        name: "WhatsApp 1",
-        number: "2347073807725"
-    },
-    {
-        name: "WhatsApp 2",
-        number: "2347053877434"
-    }
-];
+/* WHATSAPP CHECKOUT AND CUSTOMER CARE */
+const WHATSAPP_NUMBER = "2348083705999";
 
 /* PRODUCT INVENTORY */
 const products = [
@@ -150,50 +141,17 @@ const products = [
 
 /* CATEGORY INVENTORY */
 const categories = [
-    {
-        name: "Food & Groceries",
-        icon: "🛒"
-    },
-    {
-        name: "Beverages",
-        icon: "🥤"
-    },
-    {
-        name: "Snacks & Confectionery",
-        icon: "🍫"
-    },
-    {
-        name: "Dairy & Eggs",
-        icon: "🥛"
-    },
-    {
-        name: "Bakery",
-        icon: "🍞"
-    },
-    {
-        name: "Frozen Foods",
-        icon: "🧊"
-    },
-    {
-        name: "Fruits & Vegetables",
-        icon: "🥦"
-    },
-    {
-        name: "Meat & Seafood",
-        icon: "🍗"
-    },
-    {
-        name: "Toiletries & Personal Care",
-        icon: "🧴"
-    },
-    {
-        name: "Beauty & Cosmetics",
-        icon: "💄"
-    },
-    {
-        name: "Household Essentials",
-        icon: "🏠"
-    }
+    { name: "Food & Groceries", icon: "🛒" },
+    { name: "Beverages", icon: "🥤" },
+    { name: "Snacks & Confectionery", icon: "🍫" },
+    { name: "Dairy & Eggs", icon: "🥛" },
+    { name: "Bakery", icon: "🍞" },
+    { name: "Frozen Foods", icon: "🧊" },
+    { name: "Fruits & Vegetables", icon: "🥦" },
+    { name: "Meat & Seafood", icon: "🍗" },
+    { name: "Toiletries & Personal Care", icon: "🧴" },
+    { name: "Beauty & Cosmetics", icon: "💄" },
+    { name: "Household Essentials", icon: "🏠" }
 ];
 
 /* APPLICATION STATE */
@@ -518,7 +476,6 @@ function renderCart() {
             <img src="${product.image}" alt="${product.name}">
 
             <div class="cart-item-details">
-
                 <h4>${product.name}</h4>
 
                 <p>
@@ -526,7 +483,6 @@ function renderCart() {
                 </p>
 
                 <div class="quantity-controls">
-
                     <button
                         type="button"
                         data-action="decrease"
@@ -540,7 +496,6 @@ function renderCart() {
                         data-action="increase"
                         aria-label="Increase quantity"
                     >+</button>
-
                 </div>
 
                 <button
@@ -550,7 +505,6 @@ function renderCart() {
                 >
                     Remove
                 </button>
-
             </div>
         `;
 
@@ -621,61 +575,15 @@ function checkoutWithWhatsApp() {
     message += "--------------------------\n\n";
     message += "Please confirm my order. Thank you!";
 
-    const encodedMessage = encodeURIComponent(message);
-
-    const selectedNumber = WHATSAPP_NUMBERS[0].number;
-
     const whatsappURL =
-        `https://wa.me/${selectedNumber}?text=${encodedMessage}`;
+        `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
 
-    window.open(whatsappURL, "_blank", "noopener,noreferrer");
+    window.open(whatsappURL, "_blank");
 }
 
-/* CHOOSE WHATSAPP NUMBER */
+/* CHECKOUT BUTTON ACTION */
 function chooseWhatsAppNumber() {
-    if (cart.length === 0) {
-        showToast("Add products before placing an order");
-        return;
-    }
-
-    const choice = window.prompt(
-        "Choose your WhatsApp number:\n\n" +
-        "1 - 07073807725\n" +
-        "2 - 07053877434\n\n" +
-        "Enter 1 or 2:"
-    );
-
-    if (choice !== "1" && choice !== "2") {
-        return;
-    }
-
-    const selectedNumber = WHATSAPP_NUMBERS[
-        Number(choice) - 1
-    ].number;
-
-    const orderTotal = calculateCartTotal();
-
-    let message = "Hello JOBAAN Essentials Store!\n\n";
-    message += "I would like to place an order:\n\n";
-
-    cart.forEach(item => {
-        const product = products.find(
-            product => product.id === item.id
-        );
-
-        if (!product) return;
-
-        message += `${product.name} x ${item.quantity}\n`;
-        message += `${formatCurrency(product.price * item.quantity)}\n\n`;
-    });
-
-    message += `TOTAL: ${formatCurrency(orderTotal)}\n\n`;
-    message += "Please confirm my order. Thank you!";
-
-    const url =
-        `https://wa.me/${selectedNumber}?text=${encodeURIComponent(message)}`;
-
-    window.open(url, "_blank", "noopener,noreferrer");
+    checkoutWithWhatsApp();
 }
 
 /* MOBILE NAVIGATION */
@@ -726,7 +634,7 @@ cartOverlay.addEventListener("click", closeCart);
 /* CHECKOUT BUTTON */
 document.getElementById("checkoutButton").addEventListener(
     "click",
-    chooseWhatsAppNumber
+    checkoutWithWhatsApp
 );
 
 /* KEYBOARD ACCESSIBILITY */
